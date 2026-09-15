@@ -34,7 +34,7 @@ export default function Footer() {
                 <li key={section}>
                   <Link
                     to={`/seccion/${section}`}
-                    className="text-sm text-gray-400 hover:text-ocher-light transition-colors capitalize"
+                    className="text-sm text-gray-400 hover:text-ocher-light transition-colors"
                   >
                     {SECTION_LABELS[section]}
                   </Link>

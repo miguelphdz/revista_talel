@@ -45,7 +45,7 @@ export default function ArticlePage() {
           <span>/</span>
           {article.section && (
             <>
-              <Link to={`/seccion/${article.section}`} className="hover:text-ruby transition-colors capitalize">
+              <Link to={`/seccion/${article.section}`} className="hover:text-ruby transition-colors">
                 {SECTION_LABELS[article.section as Section]}
               </Link>
               <span>/</span>

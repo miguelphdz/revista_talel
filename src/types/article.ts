@@ -10,12 +10,11 @@ export const ArticleSchema = z.object({
   author: z.string().min(1, 'Author is required'),
   image: z.string().url('Image must be a valid URL'),
   section: z.enum([
-    'política',
-    'análisis',
-    'comunidad',
-    'opinión',
-    'cultura',
-    'economía',
+    'horizonte-estrategia',
+    'causa-tactica',
+    'manuales',
+    'filosofia-politica',
+    'economia-politica',
   ]).optional(),
   isFeatured: z.boolean().default(false),
   draft: z.boolean().default(false),
@@ -30,21 +29,19 @@ export type Article = z.infer<typeof ArticleSchema> & {
 export type Section = NonNullable<Article['section']>;
 
 export const SECTIONS: Section[] = [
-  'política',
-  'análisis',
-  'comunidad',
-  'opinión',
-  'cultura',
-  'economía',
+  'horizonte-estrategia',
+  'causa-tactica',
+  'manuales',
+  'filosofia-politica',
+  'economia-politica',
 ];
 
 export const SECTION_LABELS: Record<Section, string> = {
-  'política': 'Política',
-  'análisis': 'Análisis',
-  'comunidad': 'Comunidad',
-  'opinión': 'Opinión',
-  'cultura': 'Cultura',
-  'economía': 'Economía',
+  'horizonte-estrategia': 'Horizonte / Estrategia',
+  'causa-tactica': 'Causa / Táctica',
+  'manuales': 'Manuales',
+  'filosofia-politica': 'Filosofía Política',
+  'economia-politica': 'Economía Política',
 };
 
 // Validation function (simulates Astro content collection validation)

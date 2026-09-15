@@ -37,11 +37,11 @@ export default function SectionPage() {
               Sección
             </span>
           </div>
-          <h1 className="font-editorial text-4xl md:text-5xl font-bold capitalize">
+          <h1 className="font-editorial text-4xl md:text-5xl font-bold">
             {sectionLabel}
           </h1>
           <p className="text-gray-400 mt-3 max-w-2xl">
-            Cobertura especializada en {sectionLabel.toLowerCase()}. Análisis, reportajes y opinión desde la perspectiva del Alto Lerma.
+            Cobertura especializada en {sectionLabel}. Análisis, reportajes y opinión desde la perspectiva del Alto Lerma.
           </p>
         </div>
         <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-ruby via-ocher to-ruby" />
@@ -141,7 +141,7 @@ export default function SectionPage() {
               <Link
                 key={s}
                 to={`/seccion/${s}`}
-                className="px-4 py-2 bg-white border border-warm-gray rounded-full text-sm font-medium text-ink-light hover:border-ruby hover:text-ruby transition-colors capitalize"
+                className="px-4 py-2 bg-white border border-warm-gray rounded-full text-sm font-medium text-ink-light hover:border-ruby hover:text-ruby transition-colors"
               >
                 {SECTION_LABELS[s]}
               </Link>

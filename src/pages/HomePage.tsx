@@ -47,7 +47,7 @@ export default function HomePage() {
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link
-                  to="/seccion/política"
+                  to="/seccion/horizonte-estrategia"
                   className="inline-flex items-center gap-2 bg-ruby hover:bg-ruby-dark text-warm-white px-6 py-3 rounded font-medium transition-colors"
                 >
                   Leer última edición

@@ -53,7 +53,7 @@ export default function Header() {
               <Link
                 key={section}
                 to={`/seccion/${section}`}
-                className={`px-3 py-2 text-sm font-medium transition-colors rounded capitalize ${
+                className={`px-3 py-2 text-sm font-medium transition-colors rounded whitespace-nowrap ${
                   isActive(`/seccion/${section}`)
                     ? 'text-ruby bg-ruby/5'
                     : 'text-ink-light hover:text-ruby hover:bg-ruby/5'
@@ -96,7 +96,7 @@ export default function Header() {
                 key={section}
                 to={`/seccion/${section}`}
                 onClick={() => setIsMenuOpen(false)}
-                className={`px-4 py-3 text-sm font-medium rounded capitalize transition-colors ${
+                className={`px-4 py-3 text-sm font-medium rounded transition-colors ${
                   isActive(`/seccion/${section}`)
                     ? 'text-ruby bg-ruby/5'
                     : 'text-ink-light hover:text-ruby hover:bg-ruby/5'
