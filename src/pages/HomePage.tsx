@@ -22,6 +22,106 @@ export default function HomePage() {
   const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % featured.length);
   const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + featured.length) % featured.length);
 
+  function ContactCard() {
+  const email = 'talel7222@gmail.com';
+  const [copied, setCopied] = useState(false);
+  const [statusMsg, setStatusMsg] = useState('');
+
+  const handleCopy = async () => {
+    let message = 'Dirección copiada';
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+    } catch {
+      message = 'No se pudo copiar. Selecciona la dirección.';
+    }
+    setStatusMsg(message);
+    setTimeout(() => setCopied(false), 2500);
+  };
+
+  return (
+    <div className="relative overflow-hidden rounded-lg bg-white border border-warm-gray/50 shadow-sm hover:-translate-y-0.5 hover:shadow-xl hover:shadow-ruby/20 transition-all duration-300">
+      {/* Barra superior degradada */}
+      <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-ruby to-ocher" />
+
+      {/* Header con avatar */}
+      <div className="px-8 pt-9 pb-7 text-center">
+        <div className="w-20 h-20 mx-auto mb-4 grid place-items-center rounded-full bg-white shadow-[0_0_0_6px_rgba(198,139,89,0.18)]">
+          <img
+            src="src/public/logo.avif"
+            alt="Logo Revista Talel"
+            className="w-14 h-14 object-contain"
+          />
+        </div>
+        <h3 className="font-editorial text-2xl font-bold text-ink mb-1">
+          Escríbenos
+        </h3>
+        <p className="text-sm text-text-secondary">
+          Tratamos de contestar a la brevedad posible.
+        </p>
+      </div>
+
+      {/* Body: campo correo + CTA */}
+      <div className="px-8 pb-8">
+        <div className="flex flex-wrap items-center gap-3 p-2 pl-4 mb-4 border border-warm-gray rounded-lg bg-warm-white">
+          <Mail className="w-5 h-5 text-ruby shrink-0" />
+          <strong className="flex-1 break-words font-semibold text-ink text-sm">
+            {email}
+          </strong>
+          <button
+            type="button"
+            onClick={handleCopy}
+            className={`ml-auto flex items-center gap-1.5 px-3 py-2 rounded-md border bg-white text-[13px] font-medium transition-colors ${
+              copied
+                ? 'border-green-700 text-green-700'
+                : 'border-warm-gray text-ink hover:border-ruby hover:text-ruby'
+            }`}
+          >
+            <CopyIcon />
+            <span>{copied ? '¡Copiado!' : 'Copiar'}</span>
+          </button>
+        </div>
+
+        <a
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=talel7222@gmail.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group flex justify-center items-center gap-2 px-6 py-3.5 rounded-md bg-ruby text-warm-white font-semibold hover:bg-ruby-dark transition-colors"
+        >
+          Escribir en Gmail
+          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+        </a>
+
+        <p className="mt-3.5 text-center text-[13px] text-text-secondary">
+          ¿No usas Gmail? Copia la dirección y escríbenos desde tu correo.
+        </p>
+
+        {/* Status accesible para lectores de pantalla */}
+        <p className="sr-only" role="status">{statusMsg}</p>
+      </div>
+    </div>
+  );
+}
+
+function CopyIcon() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect width="14" height="14" x="8" y="8" rx="2" />
+      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+    </svg>
+  );
+}
+
   return (
     <main>
       {/* Hero Section */}
@@ -249,47 +349,55 @@ export default function HomePage() {
                   </div>
                   <div className="bg-ink-light rounded-lg p-6 border border-gray-800">
                     <h4 className="font-editorial text-lg font-semibold text-ocher mb-2">Distribución</h4>
-                    <p className="text-sm text-gray-400">Boletines físicos que llegan directamente a campesinos y obreros con lenguaje claro.</p>
+                    <p className="text-sm text-gray-400">Boletines que llegan directamente a campesinos y obreros con lenguaje claro.</p>
                   </div>
                 </div>
-              </div>          </div>
+              </div>          
+              </div>
         </div>
       </section>
 
-      {/* Newsletter / Contact Section */}
-      <section id="newsletter" className="py-16 md:py-20 bg-warm-white">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12">
-            {/* Contact */}
-            <div>
-              <div className="flex items-center gap-2 mb-4">
-                <MapPin className="w-5 h-5 text-ruby" />
-                <span className="text-xs font-semibold uppercase tracking-widest text-ruby">
-                  Contacto
-                </span>
-              </div>
-              <h3 className="font-editorial text-2xl md:text-3xl font-bold text-ink mb-4">
-                ¿Quieres colaborar o denunciar?
-              </h3>
-              <p className="text-text-secondary leading-relaxed mb-8">
-                Tu experiencia y conocimiento son valiosos para nuestro proyecto. Si quieres escribir como colaborador, tienes información de interés público, una denuncia ciudadana o quieres participar en nuestros cursos de formación, contáctanos. Garantizamos confidencialidad.
-              </p>
-              <div className="space-y-6">
-                <div className="flex items-start gap-4 p-4 bg-white rounded-lg border border-warm-gray">
-                  <div className="w-10 h-10 bg-ruby/10 rounded-lg flex items-center justify-center shrink-0">
-                    <Mail className="w-5 h-5 text-ruby" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-ink text-sm">Correo electrónico</h4>
-                    <p className="text-sm text-text-secondary">talel7222@gmail.com</p>
-                  </div>
-                </div>
-                
-              </div>
-            </div>
-          </div>
+     {/* Newsletter / Contact Section */}
+<section id="newsletter" className="py-16 md:py-20 bg-warm-white">
+  <div className="max-w-7xl mx-auto px-4">
+    <div className="grid lg:grid-cols-2 gap-14 items-center">
+      {/* Columna izquierda: copy de contacto */}
+      <div>
+        <div className="flex items-center gap-2 mb-4">
+          <MapPin className="w-5 h-5 text-ruby" />
+          <span className="text-xs font-semibold uppercase tracking-widest text-ruby">
+            Contacto
+          </span>
         </div>
-      </section>
+        <h3 className="font-editorial text-2xl md:text-3xl font-bold text-ink mb-4">
+          ¿Quieres colaborar o <span className="text-ruby">denunciar</span>?
+        </h3>
+        <p className="text-text-secondary leading-relaxed mb-6">
+          Tu experiencia y conocimiento son valiosos para nuestro proyecto. Contáctanos si quieres:
+        </p>
+        <ul className="space-y-3 mb-6">
+          {[
+            'Escribir como colaborador',
+            'Compartir información de interés público',
+            'Presentar una denuncia ciudadana',
+            'Participar en nuestros cursos de formación',
+          ].map((reason) => (
+            <li key={reason} className="flex items-center gap-3 font-medium text-ink">
+              <span className="w-1 h-5 rounded bg-ocher shrink-0" />
+              {reason}
+            </li>
+          ))}
+        </ul>
+        <p className="text-sm text-text-secondary">
+          Garantizamos confidencialidad.
+        </p>
+      </div>
+
+      {/* Columna derecha: tarjeta de correo */}
+      <ContactCard />
+    </div>
+  </div>
+</section>
     </main>
   );
 }
