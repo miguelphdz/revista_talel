@@ -14,7 +14,7 @@ export default function Header() {
       {/* Top bar */}
       <div className="bg-ink text-warm-white text-xs py-1.5">
         <div className="max-w-7xl mx-auto px-4 flex justify-between items-center">
-          <span className="font-sans tracking-wide">Edición Independiente — Estado de México</span>
+          <span className="font-sans tracking-wide">México</span>
           <span className="hidden sm:block font-sans tracking-wide">
             {new Date().toLocaleDateString('es-MX', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
           </span>
@@ -26,12 +26,12 @@ export default function Header() {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 bg-ruby rounded-sm flex items-center justify-center group-hover:bg-ruby-dark transition-colors">
-              <Newspaper className="w-6 h-6 text-warm-white" />
+            <div className="w-18 h-18  flex items-center justify-center ">
+              <img src="src\public\logo.avif" alt="Logo Talel" />
             </div>
             <div>
               <h1 className="font-editorial text-2xl md:text-3xl font-bold text-ink leading-tight tracking-tight">
-                Juchari Anapu
+                Revista Talel
               </h1>
               <p className="text-[10px] md:text-xs text-text-secondary font-sans tracking-widest uppercase">
                 Un Periódico Político para Todo México

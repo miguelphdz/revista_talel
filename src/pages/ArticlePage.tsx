@@ -1,8 +1,9 @@
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Calendar, User, Share2, Mail } from 'lucide-react';
-import { getArticleBySlug, getPublishedArticles } from '../data/articles';
+import { getArticleBySlug, getPublishedArticles } from '../data/index';
 import { SECTION_LABELS, Section } from '../types/article';
 import ArticleCard from '../components/ArticleCard';
+
 
 export default function ArticlePage() {
   const { slug } = useParams<{ slug: string }>();

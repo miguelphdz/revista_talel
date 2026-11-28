@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, ArrowRight, Mail, MapPin, Send } from 'lucide-react';
-import { getPublishedArticles, getFeaturedArticles, getGeneralArticles } from '../data/articles';
+import { getPublishedArticles, getFeaturedArticles, getGeneralArticles } from '../data';
 import { SECTION_LABELS, Section } from '../types/article';
 import ArticleCard from '../components/ArticleCard';
 
@@ -27,7 +27,7 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="relative bg-ink text-warm-white overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-ink via-ink/95 to-ruby-dark/30" />
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'url(https://image.qwenlm.ai/generated-images/876778e3-f2f8-4171-9ea7-6d10d8d16118/_result.png)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
+        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'url(src/public/banner.avif)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
         <div className="relative max-w-7xl mx-auto px-4 py-16 md:py-24 lg:py-32">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
             <div className="animate-fade-in">
@@ -38,28 +38,22 @@ export default function HomePage() {
                 </span>
               </div>
               <h2 className="font-editorial text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-                La voz de la{' '}
-                <span className="text-ocher">Cuenca del Alto Lerma</span>{' '}
-                para todo México
+                La voz {' '}
+                <span className="text-ocher">obrera y campesina</span>{' '}
+                de México
               </h2>
               <p className="text-lg text-gray-300 leading-relaxed mb-8 max-w-xl">
-                Análisis político, investigación local y periodismo de profundidad al servicio de las comunidades del Estado de México. Independencia editorial, rigor informativo y compromiso social.
+                Somos es una revista digital dedicada a todos aquellos jóvenes que inician su carrera en este noble oficio de la política. Es un espacio en donde especialistas y luchadores sociales con amplia experiencia nos comparten conocimientos, postulados y recomendaciones, que ayuden a las nuevas generaciones a disputar los espacios de toma de decisiones de nuestro país.
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link
-                  to="/seccion/horizonte-estrategia"
+                  to="/seccion/columnistas"
                   className="inline-flex items-center gap-2 bg-ruby hover:bg-ruby-dark text-warm-white px-6 py-3 rounded font-medium transition-colors"
                 >
                   Leer última edición
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-                <a
-                  href="#newsletter"
-                  className="inline-flex items-center gap-2 border border-warm-white/30 hover:border-ocher text-warm-white hover:text-ocher px-6 py-3 rounded font-medium transition-colors"
-                >
-                  <Mail className="w-4 h-4" />
-                  Suscribirse
-                </a>
+                
               </div>
             </div>
 
@@ -234,49 +228,31 @@ export default function HomePage() {
                 <span className="text-ocher">comunidad</span>
               </h2>
               <p className="text-gray-300 leading-relaxed mb-6">
-                Juchari Anapu nace de la convicción de que las comunidades del Alto Lerma merecen un periodismo propio, riguroso e independiente. Nuestra cobertura abarca desde la política local hasta la vida cultural, pasando por el análisis económico y la defensa del medio ambiente.
+                Es publicado por el Grupo Talel, formado el 15 de febrero del 2026 por estudiantes y egresados de la Facultad de Ciencias Políticas de la UNAM, con amplia experiencia en la lucha popular. Los militantes del Grupo Talel, como órgano colegiado, actuarán como Comité Editorial, donde se definirán la ejecución y dirección de estos diferentes instrumentos, así como el trabajo de propaganda en general.
               </p>
-              <p className="text-gray-300 leading-relaxed mb-8">
-                Con más de una década informando desde la región, hemos construido una comunidad de lectores que valoran la información veraz y el análisis contextual. Cada artículo es una herramienta para la toma de decisiones ciudadanas informadas.
-              </p>
-              <div className="grid grid-cols-3 gap-6">
-                <div className="text-center">
-                  <div className="font-editorial text-3xl font-bold text-ocher">12+</div>
-                  <div className="text-xs text-gray-400 mt-1">Años informando</div>
-                </div>
-                <div className="text-center">
-                  <div className="font-editorial text-3xl font-bold text-ocher">50K+</div>
-                  <div className="text-xs text-gray-400 mt-1">Lectores mensuales</div>
-                </div>
-                <div className="text-center">
-                  <div className="font-editorial text-3xl font-bold text-ocher">200+</div>
-                  <div className="text-xs text-gray-400 mt-1">Investigaciones</div>
-                </div>
-              </div>
             </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-4">
-                <div className="bg-ink-light rounded-lg p-6 border border-gray-800">
-                  <h4 className="font-editorial text-lg font-semibold text-ocher mb-2">Independencia</h4>
-                  <p className="text-sm text-gray-400">Sin compromisos con poderes políticos ni económicos. Nuestra lealtad es con los lectores.</p>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-4">
+                  <div className="bg-ink-light rounded-lg p-6 border border-gray-800">
+                    <h4 className="font-editorial text-lg font-semibold text-ocher mb-2">Independencia</h4>
+                    <p className="text-sm text-gray-400">Sin compromisos con poderes políticos ni económicos. Nuestra lealtad es con las clases trabajadoras.</p>
+                  </div>
+                  <div className="bg-ink-light rounded-lg p-6 border border-gray-800">
+                    <h4 className="font-editorial text-lg font-semibold text-ocher mb-2">Formación</h4>
+                    <p className="text-sm text-gray-400">Materiales de estudio y análisis para la organización y la acción colectiva.</p>
+                  </div>
                 </div>
-                <div className="bg-ink-light rounded-lg p-6 border border-gray-800">
-                  <h4 className="font-editorial text-lg font-semibold text-ocher mb-2">Rigor</h4>
-                  <p className="text-sm text-gray-400">Verificación de fuentes, datos y contexto. Cada publicación pasa por nuestro proceso editorial.</p>
+                <div className="space-y-4 mt-8">
+                  <div className="bg-ink-light rounded-lg p-6 border border-gray-800">
+                    <h4 className="font-editorial text-lg font-semibold text-ocher mb-2">Cercanía</h4>
+                    <p className="text-sm text-gray-400">Periodismo desde y para la comunidad. Conocemos el territorio y sus necesidades.</p>
+                  </div>
+                  <div className="bg-ink-light rounded-lg p-6 border border-gray-800">
+                    <h4 className="font-editorial text-lg font-semibold text-ocher mb-2">Distribución</h4>
+                    <p className="text-sm text-gray-400">Boletines físicos que llegan directamente a campesinos y obreros con lenguaje claro.</p>
+                  </div>
                 </div>
-              </div>
-              <div className="space-y-4 mt-8">
-                <div className="bg-ink-light rounded-lg p-6 border border-gray-800">
-                  <h4 className="font-editorial text-lg font-semibold text-ocher mb-2">Cercanía</h4>
-                  <p className="text-sm text-gray-400">Periodismo desde y para la comunidad. Conocemos el territorio y sus necesidades.</p>
-                </div>
-                <div className="bg-ink-light rounded-lg p-6 border border-gray-800">
-                  <h4 className="font-editorial text-lg font-semibold text-ocher mb-2">Impacto</h4>
-                  <p className="text-sm text-gray-400">Nuestras investigaciones han generado cambios concretos en políticas públicas locales.</p>
-                </div>
-              </div>
-            </div>
-          </div>
+              </div>          </div>
         </div>
       </section>
 
@@ -284,48 +260,6 @@ export default function HomePage() {
       <section id="newsletter" className="py-16 md:py-20 bg-warm-white">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12">
-            {/* Newsletter */}
-            <div className="bg-white rounded-xl p-8 md:p-10 shadow-sm border border-warm-gray">
-              <div className="flex items-center gap-2 mb-4">
-                <Mail className="w-5 h-5 text-ruby" />
-                <span className="text-xs font-semibold uppercase tracking-widest text-ruby">
-                  Boletín Semanal
-                </span>
-              </div>
-              <h3 className="font-editorial text-2xl md:text-3xl font-bold text-ink mb-4">
-                Recibe nuestro análisis cada semana
-              </h3>
-              <p className="text-text-secondary leading-relaxed mb-6">
-                Suscríbete a nuestro boletín y recibe cada lunes un resumen curado con las notas más importantes, análisis exclusivos y opiniones de nuestro equipo editorial directamente en tu correo.
-              </p>
-              <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-                <div>
-                  <input
-                    type="text"
-                    placeholder="Tu nombre"
-                    className="w-full px-4 py-3 rounded-lg border border-warm-gray focus:border-ruby focus:ring-1 focus:ring-ruby outline-none transition-colors text-sm"
-                  />
-                </div>
-                <div>
-                  <input
-                    type="email"
-                    placeholder="tu@correo.com"
-                    className="w-full px-4 py-3 rounded-lg border border-warm-gray focus:border-ruby focus:ring-1 focus:ring-ruby outline-none transition-colors text-sm"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="w-full flex items-center justify-center gap-2 bg-ruby hover:bg-ruby-dark text-warm-white py-3 rounded-lg font-semibold transition-colors"
-                >
-                  <Send className="w-4 h-4" />
-                  Suscribirme al boletín
-                </button>
-              </form>
-              <p className="text-xs text-text-secondary mt-4">
-                Sin spam. Puedes cancelar tu suscripción en cualquier momento.
-              </p>
-            </div>
-
             {/* Contact */}
             <div>
               <div className="flex items-center gap-2 mb-4">
@@ -335,10 +269,10 @@ export default function HomePage() {
                 </span>
               </div>
               <h3 className="font-editorial text-2xl md:text-3xl font-bold text-ink mb-4">
-                ¿Tienes una nota o denuncia?
+                ¿Quieres colaborar o denunciar?
               </h3>
               <p className="text-text-secondary leading-relaxed mb-8">
-                Tu información es valiosa para el periodismo independiente. Si tienes información de interés público, una denuncia ciudadana o quieres colaborar con nosotros, no dudes en contactarnos. Garantizamos confidencialidad.
+                Tu experiencia y conocimiento son valiosos para nuestro proyecto. Si quieres escribir como colaborador, tienes información de interés público, una denuncia ciudadana o quieres participar en nuestros cursos de formación, contáctanos. Garantizamos confidencialidad.
               </p>
               <div className="space-y-6">
                 <div className="flex items-start gap-4 p-4 bg-white rounded-lg border border-warm-gray">
@@ -347,29 +281,10 @@ export default function HomePage() {
                   </div>
                   <div>
                     <h4 className="font-semibold text-ink text-sm">Correo electrónico</h4>
-                    <p className="text-sm text-text-secondary">contacto@jucharianapu.mx</p>
-                    <p className="text-sm text-text-secondary">redaccion@jucharianapu.mx</p>
+                    <p className="text-sm text-text-secondary">talel7222@gmail.com</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-4 p-4 bg-white rounded-lg border border-warm-gray">
-                  <div className="w-10 h-10 bg-ruby/10 rounded-lg flex items-center justify-center shrink-0">
-                    <MapPin className="w-5 h-5 text-ruby" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-ink text-sm">Oficinas</h4>
-                    <p className="text-sm text-text-secondary">Calle Independencia #42, Centro Histórico</p>
-                    <p className="text-sm text-text-secondary">Toluca de Lerdo, Estado de México, C.P. 50000</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4 p-4 bg-white rounded-lg border border-warm-gray">
-                  <div className="w-10 h-10 bg-ruby/10 rounded-lg flex items-center justify-center shrink-0">
-                    <Send className="w-5 h-5 text-ruby" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-ink text-sm">Redes sociales</h4>
-                    <p className="text-sm text-text-secondary">@JuchariAnapu en todas las plataformas</p>
-                  </div>
-                </div>
+                
               </div>
             </div>
           </div>

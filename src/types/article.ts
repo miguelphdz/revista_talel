@@ -10,14 +10,14 @@ export const ArticleSchema = z.object({
   author: z.string().min(1, 'Author is required'),
   image: z.string().url('Image must be a valid URL'),
   section: z.enum([
-    'horizonte-estrategia',
-    'causa-tactica',
-    'manuales',
-    'filosofia-politica',
-    'economia-politica',
+    'columnistas',
+    'colaboradores',
+    'no-te-dejes-enganar',
+    'formacion-politica',
   ]).optional(),
   isFeatured: z.boolean().default(false),
   draft: z.boolean().default(false),
+  content: z.string().optional(),
 });
 
 export type Article = z.infer<typeof ArticleSchema> & {
@@ -29,19 +29,24 @@ export type Article = z.infer<typeof ArticleSchema> & {
 export type Section = NonNullable<Article['section']>;
 
 export const SECTIONS: Section[] = [
-  'horizonte-estrategia',
-  'causa-tactica',
-  'manuales',
-  'filosofia-politica',
-  'economia-politica',
+  'columnistas',
+  'colaboradores',
+  'no-te-dejes-enganar',
+  'formacion-politica',
 ];
 
 export const SECTION_LABELS: Record<Section, string> = {
-  'horizonte-estrategia': 'Horizonte / Estrategia',
-  'causa-tactica': 'Causa / Táctica',
-  'manuales': 'Manuales',
-  'filosofia-politica': 'Filosofía Política',
-  'economia-politica': 'Economía Política',
+  'columnistas': 'Columnistas',
+  'colaboradores': 'Colaboradores',
+  'no-te-dejes-enganar': '¡No te dejes engañar!',
+  'formacion-politica': 'Formación Política',
+};
+
+export const SECTION_DESCRIPTIONS: Record<Section, string> = {
+  'columnistas': 'Escritores y Escritoras con amplia experiencia y conocimiento en los asuntos políticos y populares. Se publica de forma mensual sobre los asuntos más importantes de la agenda política local y nacional.',
+  'colaboradores': 'Escritores y escritoras con experiencias y conocimientos particulares sobre los asuntos políticos y populares. Escriben de forma esporádica sobre las coyunturas locales y nacionales.',
+  'no-te-dejes-enganar': 'El Boletín ¡No te dejes engañar! Es un material de distribución física, con lenguaje claro y conciso, destinado a informar e incentivar a las clases campesinas y obreras a la acción colectiva y la búsqueda del progreso social.',
+  'formacion-politica': 'Materiales de estudio con lenguaje claro y conciso que se diseñan en el marco de los cursos de formación política de campesinos y obreros.',
 };
 
 // Validation function (simulates Astro content collection validation)

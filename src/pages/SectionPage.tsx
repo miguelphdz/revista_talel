@@ -1,7 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { ArrowRight, Calendar, User } from 'lucide-react';
-import { getArticlesBySection } from '../data/articles';
-import { SECTIONS, SECTION_LABELS, Section } from '../types/article';
+import { getArticlesBySection } from '../data';
+import { SECTIONS, SECTION_LABELS, SECTION_DESCRIPTIONS, Section } from '../types/article';
 import ArticleCard from '../components/ArticleCard';
 
 export default function SectionPage() {
