@@ -29,7 +29,7 @@ export default function SectionPage() {
   return (
     <main>
       {/* Section Header */}
-      <section className="bg-ink text-warm-white py-10 md:py-14">
+      <section className="relative bg-ink text-warm-white py-10 md:py-14">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex items-center gap-2 mb-3">
             <div className="w-8 h-0.5 bg-ocher" />
@@ -135,12 +135,12 @@ export default function SectionPage() {
       {/* Other sections nav */}
       <section className="py-10 bg-warm-gray/30 border-t border-warm-gray">
         <div className="max-w-7xl mx-auto px-4">
-          <h3 className="font-editorial text-lg font-semibold text-ink mb-4">Explora otras secciones</h3>
+          <h3 className="font-editorial text-lg font-semibold text-ink mb-4">Explora otras sectiones</h3>
           <div className="flex flex-wrap gap-3">
             {SECTIONS.filter((s: Section) => s !== section).map((s: Section) => (
               <Link
                 key={s}
-                to={`/seccion/${s}`}
+                to={`/section/${s}`}
                 className="px-4 py-2 bg-white border border-warm-gray rounded-full text-sm font-medium text-ink-light hover:border-ruby hover:text-ruby transition-colors"
               >
                 {SECTION_LABELS[s]}

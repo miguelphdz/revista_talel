@@ -27,7 +27,7 @@ export default function Header() {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group">
             <div className="w-18 h-18  flex items-center justify-center ">
-              <img src="src\public\logo.avif" alt="Logo Talel" />
+              <img src="\logo.avif" alt="Logo Talel" />
             </div>
             <div>
               <h1 className="font-editorial text-2xl md:text-3xl font-bold text-ink leading-tight tracking-tight">
@@ -52,9 +52,9 @@ export default function Header() {
             {SECTIONS.map((section: Section) => (
               <Link
                 key={section}
-                to={`/seccion/${section}`}
+                to={`/section/${section}`}
                 className={`px-3 py-2 text-sm font-medium transition-colors rounded whitespace-nowrap ${
-                  isActive(`/seccion/${section}`)
+                  isActive(`/section/${section}`)
                     ? 'text-ruby bg-ruby/5'
                     : 'text-ink-light hover:text-ruby hover:bg-ruby/5'
                 }`}
@@ -94,10 +94,10 @@ export default function Header() {
             {SECTIONS.map((section: Section) => (
               <Link
                 key={section}
-                to={`/seccion/${section}`}
+                to={`/section/${section}`}
                 onClick={() => setIsMenuOpen(false)}
                 className={`px-4 py-3 text-sm font-medium rounded transition-colors ${
-                  isActive(`/seccion/${section}`)
+                  isActive(`/section/${section}`)
                     ? 'text-ruby bg-ruby/5'
                     : 'text-ink-light hover:text-ruby hover:bg-ruby/5'
                 }`}

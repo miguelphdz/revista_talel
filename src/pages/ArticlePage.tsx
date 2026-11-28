@@ -91,7 +91,7 @@ export default function ArticlePage() {
           <span>/</span>
           {article.section && (
             <>
-              <Link to={`/seccion/${article.section}`} className="hover:text-ruby transition-colors">
+              <Link to={`/section/${article.section}`} className="hover:text-ruby transition-colors">
                 {SECTION_LABELS[article.section as Section]}
               </Link>
               <span>/</span>
@@ -102,7 +102,7 @@ export default function ArticlePage() {
 
         {article.section && (
           <Link
-            to={`/seccion/${article.section}`}
+            to={`/section/${article.section}`}
             className="inline-block text-xs font-bold uppercase tracking-widest text-ruby mb-4 hover:text-ruby-dark transition-colors"
           >
             {SECTION_LABELS[article.section as Section]}

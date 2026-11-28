@@ -48,7 +48,7 @@ export default function HomePage() {
       <div className="px-8 pt-9 pb-7 text-center">
         <div className="w-20 h-20 mx-auto mb-4 grid place-items-center rounded-full bg-white shadow-[0_0_0_6px_rgba(198,139,89,0.18)]">
           <img
-            src="src/public/logo.avif"
+            src="/logo.avif"
             alt="Logo Revista Talel"
             className="w-14 h-14 object-contain"
           />
@@ -127,7 +127,7 @@ function CopyIcon() {
       {/* Hero Section */}
       <section className="relative bg-ink text-warm-white overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-ink via-ink/95 to-ruby-dark/30" />
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'url(src/public/banner.avif)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
+        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'url(/banner.avif)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
         <div className="relative max-w-7xl mx-auto px-4 py-16 md:py-24 lg:py-32">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
             <div className="animate-fade-in">
@@ -147,7 +147,7 @@ function CopyIcon() {
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link
-                  to="/seccion/columnistas"
+                  to="/section/columnistas"
                   className="inline-flex items-center gap-2 bg-ruby hover:bg-ruby-dark text-warm-white px-6 py-3 rounded font-medium transition-colors"
                 >
                   Leer última edición

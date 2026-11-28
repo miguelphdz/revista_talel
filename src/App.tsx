@@ -15,7 +15,7 @@ function App() {
         <div className="flex-1">
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/seccion/:section" element={<SectionPage />} />
+            <Route path="/section/:section" element={<SectionPage />} />
             <Route path="/articulo/:slug" element={<ArticlePage />} />
           </Routes>
         </div>

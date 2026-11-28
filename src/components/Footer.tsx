@@ -12,7 +12,7 @@ export default function Footer() {
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-18 h-18 flex items-center justify-center">
-                <img src="src/public/logo.avif" alt="Revista Talel Logo" />
+                <img src="/logo.avif" alt="Revista Talel Logo" />
               </div>
               <div>
                 <h3 className="font-editorial text-xl font-bold">Revista Talel</h3>
@@ -28,12 +28,12 @@ export default function Footer() {
 
           {/* Sections */}
           <div>
-            <h4 className="font-editorial text-lg font-semibold mb-4 text-ocher">Secciones</h4>
+            <h4 className="font-editorial text-lg font-semibold mb-4 text-ocher">sectiones</h4>
             <ul className="space-y-2">
               {SECTIONS.map((section: Section) => (
                 <li key={section}>
                   <Link
-                    to={`/seccion/${section}`}
+                    to={`/section/${section}`}
                     className="text-sm text-gray-400 hover:text-ocher-light transition-colors"
                   >
                     {SECTION_LABELS[section]}
