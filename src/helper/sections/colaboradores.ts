@@ -2,7 +2,7 @@ import { Article } from '../../types/article';
 
 export const colaboradoresArticles: Article[] = [
   
-  
+  /*
   ////////////////////
   //EXAMPLE
   ///////////////////
@@ -25,6 +25,6 @@ Las jornadas han revelado una realidad alarmante: en la mayoría de los municipi
 La táctica de las jornadas itinerantes ha demostrado ser efectiva porque combina la atención directa con la formación de promotores comunitarios que pueden dar seguimiento a los casos. Cada jornada deja una red de apoyo local capacitada para identificar situaciones de crisis y canalizarlas adecuadamente.
 
 Los organizadores buscan institucionalizar el programa mediante un convenio con la Secretaría de Salud estatal, aunque hasta el momento no han recibido respuesta formal a su propuesta.`,
-  },
+  },*/
   
 ];

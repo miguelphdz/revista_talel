@@ -1,13 +1,60 @@
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Calendar, User, Share2, Mail } from 'lucide-react';
+import { useState } from 'react'; 
 import { getArticleBySlug, getPublishedArticles } from '../data/index';
 import { SECTION_LABELS, Section } from '../types/article';
 import ArticleCard from '../components/ArticleCard';
 
-
 export default function ArticlePage() {
   const { slug } = useParams<{ slug: string }>();
   const article = getArticleBySlug(slug || '');
+  const [copied, setCopied] = useState(false); 
+
+  const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
+
+  const handleShare = async () => {
+    const shareData = {
+      title: article?.title ?? 'Artículo',
+      text: article?.description ?? '',
+      url: shareUrl,
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (err) {
+        console.error('Error al compartir:', err);
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.prompt('Copia el enlace del artículo:', shareUrl);
+    }
+  };
+
+  const handleEmail = () => {
+    const subject = encodeURIComponent(article?.title ?? 'Artículo');
+    const body = encodeURIComponent(
+      `${article?.description ?? ''}\n\nLee el artículo completo aquí:\n${shareUrl}`
+    );
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+  };
+
+  const handleSocial = (network: 'facebook' | 'x' | 'linkedin') => {
+    const url = encodeURIComponent(shareUrl);
+    const text = encodeURIComponent(article?.title ?? '');
+    const links = {
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`,
+      x: `https://twitter.com/intent/tweet?url=${url}&text=${text}`,
+      linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${url}`,
+    };
+    window.open(links[network], '_blank', 'noopener,noreferrer,width=600,height=500');
+  };
 
   if (!article) {
     return (
@@ -24,7 +71,6 @@ export default function ArticlePage() {
     );
   }
 
-  // Get related articles (same section, excluding current)
   const relatedArticles = getPublishedArticles()
     .filter((a) => a.section === article.section && a.slug !== article.slug)
     .slice(0, 3);
@@ -38,7 +84,6 @@ export default function ArticlePage() {
 
   return (
     <main>
-      {/* Article Header */}
       <article className="max-w-4xl mx-auto px-4 py-10 md:py-16">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-text-secondary mb-8">
@@ -55,7 +100,6 @@ export default function ArticlePage() {
           <span className="text-ink font-medium truncate max-w-[200px]">{article.title}</span>
         </nav>
 
-        {/* Section badge */}
         {article.section && (
           <Link
             to={`/seccion/${article.section}`}
@@ -65,12 +109,10 @@ export default function ArticlePage() {
           </Link>
         )}
 
-        {/* Title */}
         <h1 className="font-editorial text-3xl md:text-4xl lg:text-5xl font-bold text-ink leading-tight mb-6">
           {article.title}
         </h1>
 
-        {/* Description / Subtitle */}
         <p className="text-lg md:text-xl text-text-secondary leading-relaxed mb-8 border-l-4 border-ocher pl-4">
           {article.description}
         </p>
@@ -85,26 +127,36 @@ export default function ArticlePage() {
             <Calendar className="w-4 h-4" />
             {formattedDate}
           </span>
-          <div className="flex items-center gap-2 ml-auto">
-            <button className="p-2 rounded-full hover:bg-warm-gray transition-colors text-text-secondary hover:text-ruby" aria-label="Compartir">
+          <div className="flex items-center gap-2 ml-auto relative">
+            {/* 👇 onClick conectado + feedback */}
+            <button
+              onClick={handleShare}
+              className="p-2 rounded-full hover:bg-warm-gray transition-colors text-text-secondary hover:text-ruby"
+              aria-label="Compartir"
+              title={copied ? '¡Enlace copiado!' : 'Compartir'}
+            >
               <Share2 className="w-4 h-4" />
             </button>
-            <button className="p-2 rounded-full hover:bg-warm-gray transition-colors text-text-secondary hover:text-ruby" aria-label="Enviar por correo">
+            {copied && (
+              <span className="absolute -bottom-6 right-0 text-xs bg-ink text-warm-white px-2 py-1 rounded whitespace-nowrap">
+                ¡Enlace copiado!
+              </span>
+            )}
+            <button
+              onClick={handleEmail}
+              className="p-2 rounded-full hover:bg-warm-gray transition-colors text-text-secondary hover:text-ruby"
+              aria-label="Enviar por correo"
+              title="Enviar por correo"
+            >
               <Mail className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        {/* Hero Image */}
         <div className="rounded-xl overflow-hidden mb-10 aspect-[16/9]">
-          <img
-            src={article.image}
-            alt={article.title}
-            className="w-full h-full object-cover"
-          />
+          <img src={article.image} alt={article.title} className="w-full h-full object-cover" />
         </div>
 
-        {/* Article Content */}
         <div className="prose prose-lg max-w-none">
           {article.content.split('\n\n').map((paragraph, index) => (
             <p key={index} className="text-ink-light leading-relaxed mb-6 text-base md:text-lg">
@@ -119,13 +171,25 @@ export default function ArticlePage() {
             <div className="flex items-center gap-2">
               <span className="text-sm font-medium text-text-secondary">Compartir:</span>
               <div className="flex gap-2">
-                <button className="w-8 h-8 rounded-full bg-ink text-warm-white flex items-center justify-center text-xs font-bold hover:bg-ruby transition-colors">
+                <button
+                  onClick={() => handleSocial('facebook')}
+                  aria-label="Compartir en Facebook"
+                  className="w-8 h-8 rounded-full bg-ink text-warm-white flex items-center justify-center text-xs font-bold hover:bg-ruby transition-colors"
+                >
                   f
                 </button>
-                <button className="w-8 h-8 rounded-full bg-ink text-warm-white flex items-center justify-center text-xs font-bold hover:bg-ruby transition-colors">
+                <button
+                  onClick={() => handleSocial('x')}
+                  aria-label="Compartir en X"
+                  className="w-8 h-8 rounded-full bg-ink text-warm-white flex items-center justify-center text-xs font-bold hover:bg-ruby transition-colors"
+                >
                   X
                 </button>
-                <button className="w-8 h-8 rounded-full bg-ink text-warm-white flex items-center justify-center text-xs font-bold hover:bg-ruby transition-colors">
+                <button
+                  onClick={() => handleSocial('linkedin')}
+                  aria-label="Compartir en LinkedIn"
+                  className="w-8 h-8 rounded-full bg-ink text-warm-white flex items-center justify-center text-xs font-bold hover:bg-ruby transition-colors"
+                >
                   in
                 </button>
               </div>
@@ -141,7 +205,6 @@ export default function ArticlePage() {
         </div>
       </article>
 
-      {/* Related Articles */}
       {relatedArticles.length > 0 && (
         <section className="py-12 md:py-16 bg-warm-gray/30 border-t border-warm-gray">
           <div className="max-w-7xl mx-auto px-4">
