@@ -328,7 +328,7 @@ function CopyIcon() {
                 <span className="text-ocher">comunidad</span>
               </h2>
               <p className="text-gray-300 leading-relaxed mb-6">
-                Es publicado por el Grupo Talel, formado el 15 de febrero del 2026 por estudiantes y egresados de la Facultad de Ciencias Políticas de la UNAM, con amplia experiencia en la lucha popular. Los militantes del Grupo Talel, como órgano colegiado, actuarán como Comité Editorial, donde se definirán la ejecución y dirección de estos diferentes instrumentos, así como el trabajo de propaganda en general.
+                Es publicado por el Grupo Talel, formado el 15 de febrero del 2026 por estudiantes y egresados de la Facultad de Ciencias Políticas de la UNAM, con amplia experiencia en la lucha popular.
               </p>
             </div>
               <div className="grid grid-cols-2 gap-4">
